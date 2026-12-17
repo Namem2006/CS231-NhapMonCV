@@ -1,0 +1,13 @@
+torch>=2.5,<3
+numpy>=1.24,<2
+scipy
+SimpleITK>=2.3,<3
+scikit-learn
+pandas
+openpyxl
+pyyaml
+monai>=1.4,<1.6
+dynamic-network-architectures==0.3.1
+einops
+matplotlib
+pytest

@@ -1,0 +1,57 @@
+project:
+  seed: 42
+  num_workers: 0
+
+paths:
+  raw_images_dir: data/raw/images                          # <case>/<case>_0000.nii.gz (Pre), _0001 (Post1), ...
+  raw_expert_seg_dir: data/raw/segmentations/expert        # <case>.nii.gz
+  clinical_excel: data/raw/clinical_and_imaging_info.xlsx
+  official_splits_csv: data/raw/train_test_splits.csv
+  splits_metadata_csv: data/splits/splits_metadata.csv
+  processed_npz_dir: data/processed/full_volume_v1
+  outputs_dir: outputs/runs
+
+preprocessing:
+  spacing: [1.0, 1.0, 1.0]           # resample 1 mm
+  zscore_eps: 1.0e-8
+  output_dtype: float32
+  val_ratio: 0.15
+
+model:
+  nnunet_features: [32, 64, 128, 256, 320, 320]
+  attention_channels: [32, 64, 128, 256, 320]
+  swin_feature_size: 48
+  swin_use_checkpoint: true
+
+training:
+  patch_size: [96, 96, 96]
+  batch_size: 8
+  patches_per_case: 1
+  positive_patch_probability: 0.5    # 50% of patches centred on the tumour
+  cache_rate: 0.0
+  epochs: 120
+  warmup_epochs: 5
+  lr: 0.0003
+  weight_decay: 0.00001
+  use_amp: true                      # bf16
+  grad_clip: 1.0
+  grad_accum_steps: 1
+  val_interval: 5
+  early_stopping_patience: 25
+  early_stopping_min_epochs: 40
+  sw_batch_size: 1
+  sw_overlap: 0.5
+  # M3 (Swin UNETR) is large: batch 4 with 2 accumulation steps keeps the effective batch at 8.
+  per_model:
+    M3: {batch_size: 4, grad_accum_steps: 2}
+
+inference:
+  threshold: 0.5
+
+postprocessing:                      # configuration locked on the validation split
+  threshold: 0.5
+  v_min: 150      # mm^3, a main block must be at least this large
+  v_sec: 150      # mm^3, secondary cluster minimum
+  alpha: 0.05     # secondary cluster >= 5% of the main block
+  peak: 0.7       # secondary cluster needs one voxel with p >= 0.7
+  r_max: 40       # mm, max surface distance to the main block
