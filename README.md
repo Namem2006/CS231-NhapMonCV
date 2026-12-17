@@ -36,7 +36,7 @@ chỉ dùng kênh 2.
 | M3 | Swin UNETR: encoder Swin Transformer 3D, decoder CNN | 62.2M |
 
 **Huấn luyện** (`src/data/dataset.py`, `src/losses.py`, `src/engine/trainer.py`).
-- Mỗi bước huấn luyện lấy một khối 96 × 96 × 96 voxel; 50% số khối có tâm nằm trong khối u, 50% nằm ở nền.
+- Mỗi bước huấn luyện lấy một khối 96 × 96 × 96 voxel; 50% số khối được đặt sao cho chứa một voxel khối u chọn ngẫu nhiên, 50% còn lại đặt ngẫu nhiên trên toàn ảnh.
 - Tăng cường dữ liệu: lật mỗi trục (xác suất 0.5), xoay 90° (0.3), đổi cường độ ±10% (0.5).
 - Hàm mất mát: `L = L_Dice + L_BCE`.
 - AdamW (lr = 3e-4, weight decay = 1e-5), warmup 5 epoch rồi giảm theo cosine, tối đa 120 epoch, bf16, cắt gradient

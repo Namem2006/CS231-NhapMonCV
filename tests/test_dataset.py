@@ -4,7 +4,7 @@ import torch
 from src.data.dataset import FastRandCropByPosNegLabeld, MAMA_MIA_Dataset, build_loaders
 
 
-def test_half_of_the_patches_are_centred_on_the_tumour():
+def test_half_of_the_patches_contain_the_tumour():
     mask = torch.zeros(1, 160, 160, 160)       # tiny tumour: a random background crop almost never hits it
     mask[0, 80:82, 80:82, 80:82] = 1
     item = {"image": torch.randn(2, 160, 160, 160), "mask": mask,

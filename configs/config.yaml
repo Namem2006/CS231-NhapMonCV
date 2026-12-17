@@ -27,7 +27,7 @@ training:
   patch_size: [96, 96, 96]
   batch_size: 8
   patches_per_case: 1
-  positive_patch_probability: 0.5    # 50% of patches centred on the tumour
+  positive_patch_probability: 0.5    # 50% of patches are placed so that they contain a tumour voxel
   cache_rate: 0.0
   epochs: 120
   warmup_epochs: 5
